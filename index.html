@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>زغزغ | هدية خاصة ✨</title>
+    
+    <!-- Google Fonts - خطوط عصرية وواضحة -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Reem+Kufi:wght@400;500;600;700&family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            font-family: 'Cairo', 'Almarai', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            font-weight: 500;
+        }
+
+        /* Animated Gradient Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(125deg, #6a1b9a, #00bcd4, #ff6e40);
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease infinite;
+            z-index: -2;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(3px);
+            z-index: -1;
+        }
+
+        /* Mouse Follower */
+        .mouse-follower {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, #ffd700, #ff6e40);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            filter: blur(2px);
+        }
+
+        .sparkle-trail {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, #fff, #ffd700);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            filter: blur(1px);
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        /* Music Button - أسفل يسار */
+        .music-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 55px;
+            height: 55px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            transition: all 0.3s ease;
+            font-size: 1.4rem;
+            color: #ffd700;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.1);
+            background: rgba(255, 215, 0, 0.3);
+        }
+
+        /* ===== الصفحات ===== */
+        .page {
+            width: 100%;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+            position: relative;
+        }
+
+        /* ===== الصفحة 1 - الافتتاحية ===== */
+        .opening-page {
+            text-align: center;
+        }
+
+        .opening-text {
+            font-family: 'Reem Kufi', 'Cairo', sans-serif;
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            font-weight: 800;
+            color: #ffd700;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            margin-bottom: 2.5rem;
+            line-height: 1.4;
+            animation: glowPulse 2s infinite alternate;
+        }
+
+        @keyframes glowPulse {
+            0% { text-shadow: 0 0 20px rgba(255, 215, 0, 0.4); }
+            100% { text-shadow: 0 0 50px rgba(255, 215, 0, 0.8); }
+        }
+
+        .glow-btn {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.25), rgba(255, 107, 0, 0.25));
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 215, 0, 0.7);
+            padding: 1.2rem 3rem;
+            font-family: 'Cairo', 'Reem Kufi', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ffd700;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+            animation: btnPulse 1.5s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glow-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .glow-btn:hover::before {
+            left: 100%;
+        }
+
+        @keyframes btnPulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 50px rgba(255, 215, 0, 0.7);
+            }
+        }
+
+        .glow-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.4), rgba(255, 107, 0, 0.4));
+        }
+
+        /* ===== الصفحة 2 - الرسالة ===== */
+        .message-page {
+            text-align: center;
+        }
+
+        .creative-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border-radius: 50px;
+            padding: 2.5rem;
+            max-width: 700px;
+            width: 100%;
+            margin: 0 auto;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+        }
+
+        .creative-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.1), transparent);
+            animation: rotateGlow 8s linear infinite;
+        }
+
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .card-decoration {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            opacity: 0.5;
+        }
+
+        .card-decoration-left {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            font-size: 2rem;
+            opacity: 0.5;
+        }
+
+        .message-text {
+            font-family: 'Cairo', 'Almarai', sans-serif;
+            font-size: clamp(1rem, 4vw, 1.25rem);
+            line-height: 2;
+            color: rgba(255, 255, 255, 0.95);
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            font-weight: 500;
+        }
+
+        .next-btn {
+            margin-top: 2rem;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            color: #ffd700;
+            font-family: 'Cairo', 'Almarai', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .next-btn:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* ===== الصفحة 3 - الأدعية ===== */
+        .blessings-page {
+            text-align: center;
+        }
+
+        .blessings-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .blessing-item {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 1.5rem;
+            width: 280px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .blessing-item:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 215, 0, 0.6);
+        }
+
+        .blessing-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .blessing-title {
+            font-family: 'Reem Kufi', 'Cairo', sans-serif;
+            font-size: 1.2rem;
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .blessing-content {
+            font-family: 'Cairo', 'Almarai', sans-serif;
+            font-size: 0.98rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.95);
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed rgba(255, 215, 0, 0.3);
+            font-weight: 500;
+        }
+
+        .blessing-content.show {
+            display: block;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        /* Chocolate Section */
+        .chocolate-section {
+            margin-top: 2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .chocolate-section.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .chocolate-btn {
+            background: linear-gradient(135deg, #8B4513, #D2691E);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-family: 'Cairo', 'Reem Kufi', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffd700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(139, 69, 19, 0.5);
+        }
+
+        .chocolate-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(139, 69, 19, 0.8);
+        }
+
+        /* Finale */
+        .finale-text {
+            margin-top: 2rem;
+            font-family: 'Reem Kufi', 'Cairo', sans-serif;
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+            font-weight: 700;
+        }
+
+        .finale-text.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Floating Particles */
+        .floating-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 5;
+            animation: floatParticle 3s ease-out forwards;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-150px) scale(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e, #0f3460);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.8s ease;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 3px solid rgba(255, 215, 0, 0.3);
+            border-top: 3px solid #ffd700;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 2rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: #ffd700;
+            font-size: 1.2rem;
+            font-family: 'Reem Kufi', 'Cairo', sans-serif;
+            font-weight: 600;
+        }
+
+        /* Navigation Dots */
+        .nav-dots {
+            position: fixed;
+            bottom: 30px;
+            right: 50%;
+            transform: translateX(50%);
+            display: flex;
+            gap: 1rem;
+            z-index: 100;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-dot.active {
+            background: #ffd700;
+            width: 25px;
+            border-radius: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            .creative-card {
+                padding: 1.5rem;
+            }
+            .blessing-item {
+                width: 240px;
+            }
+            .music-btn {
+                bottom: 20px;
+                left: 20px;
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .blessings-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            .blessing-item {
+                width: 100%;
+                max-width: 280px;
+            }
+            .nav-dots {
+                bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="animated-bg"></div>
+    <div class="overlay"></div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+        <div class="loading-text">✨ جاري التحميل ✨</div>
+    </div>
+
+    <!-- Music Button - أسفل يسار -->
+    <div class="music-btn" id="musicBtn">
+        <i class="fas fa-music"></i>
+    </div>
+
+    <!-- Mouse Follower -->
+    <div id="mouseFollower"></div>
+
+    <!-- Main Container -->
+    <div class="container" id="mainContainer">
+        
+        <!-- الصفحة 1 - الافتتاحية -->
+        <div class="page opening-page active" id="page1">
+            <div class="opening-text">يا زغزوغتي.. افتحي هديتك ✨</div>
+            <button class="glow-btn" id="openBtn">اضغطي هنا</button>
+        </div>
+
+        <!-- الصفحة 2 - الرسالة الإبداعية -->
+        <div class="page message-page" id="page2">
+            <div class="creative-card">
+                <div class="card-decoration">✨</div>
+                <div class="card-decoration-left">💫</div>
+                <div class="message-text" id="mainMessage">
+                     مبروك المركز الأول، ومبروك ختم القرآن.. ما تتخيلي قد إيش أنا فخور فيكِ.<br><br>
+                    يمكن أكون غثيث أحياناً أو مزاحي ثقيل، بس والله إنك غالية، والمركز الأول أصلاً ما يليق بأحد غيرك.<br><br>
+                    حافظي على هيبة "الحافظة" الجديدة يا غزة، وتذكري إن ليوثتك دايمًا موجود وسندك في أي وقت.<br><br>
+                    استمتعي بيومك يا أحلى أخت!
+                </div>
+                <button class="next-btn" id="nextToBlessings">✨ إلى الأدعية ✨</button>
+            </div>
+        </div>
+
+        <!-- الصفحة 3 - الأدعية والشوكولاتة -->
+        <div class="page blessings-page" id="page3">
+            <div class="blessings-grid">
+                <div class="blessing-item" data-blessing="1">
+                    <div class="blessing-icon">🤲✨</div>
+                    <div class="blessing-title">دعوة التوفيق</div>
+                    <div class="blessing-content">ربي يفتح لكِ أبواب التوفيق في كل خطوة، ويجعل القرآن نور دربك دايمًا.</div>
+                </div>
+                <div class="blessing-item" data-blessing="2">
+                    <div class="blessing-icon">❤️👴</div>
+                    <div class="blessing-title">دعوة الوالدين</div>
+                    <div class="blessing-content">الله يحفظ لكي ابواكي، ويجعل عيونهم ما تشوف فيكِ إلا الفرح والنجاح طول العمر.</div>
+                </div>
+                <div class="blessing-item" data-blessing="3">
+                    <div class="blessing-icon">🌸💫</div>
+                    <div class="blessing-title">دعوة السعادة</div>
+                    <div class="blessing-content">عسى الضحكة ما تفارق وجهك، وعسى أيامك كلها تكون بجمال قلبك الطيّب. دمتِ لنا فخراً.</div>
+                </div>
+                <div class="blessing-item" data-blessing="4">
+                    <div class="blessing-icon">✈️💌</div>
+                    <div class="blessing-title">دعوة افرحه</div>
+                    <div class="blessing-content">ان شاء الله ربنا بيعوضك و بتجيكي رحله عمره انتي واهلك كامل ان شاء الله .</div>
+                </div>
+            </div>
+
+            <!-- Chocolate Surprise -->
+            <div class="chocolate-section" id="chocolateSection">
+                <button class="chocolate-btn" id="chocolateBtn">
+                    <i class="fas fa-candy-cane"></i>
+                    اضغطي للمفاجأة 🍫
+                    <i class="fas fa-gift"></i>
+                </button>
+            </div>
+
+            <!-- Finale -->
+            <div class="finale-text" id="finaleText">
+                دمتِ فخرنا.. ودامت أيامكِ انجاز وفرحه يارب . 👑
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots" id="navDots">
+        <div class="nav-dot active" data-page="1"></div>
+        <div class="nav-dot" data-page="2"></div>
+        <div class="nav-dot" data-page="3"></div>
+    </div>
+
+    <audio id="bgMusic" preload="auto"></audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Hide loading screen
+            setTimeout(() => {
+                const loadingScreen = document.getElementById('loadingScreen');
+                gsap.to(loadingScreen, {
+                    opacity: 0,
+                    duration: 0.8,
+                    onComplete: () => {
+                        loadingScreen.style.display = 'none';
+                    }
+                });
+            }, 1200);
+            
+            // ===== Music Player - ملف Z.mp3 المحلي =====
+            const musicBtn = document.getElementById('musicBtn');
+            const bgMusic = document.getElementById('bgMusic');
+            let isMusicPlaying = false;
+            let musicStarted = false;
+            
+            // تعيين ملف الموسيقى المحلي
+            bgMusic.src = 'Z.mp3';
+            bgMusic.volume = 0.4;
+            bgMusic.loop = true;
+            
+            // زر الموسيقى في الأسفل يسار
+            musicBtn.addEventListener('click', () => {
+                if (musicStarted && isMusicPlaying) {
+                    bgMusic.pause();
+                    isMusicPlaying = false;
+                    musicBtn.innerHTML = '<i class="fas fa-music"></i>';
+                    musicBtn.style.background = 'rgba(255, 255, 255, 0.2)';
+                    createParticleEffect(musicBtn.getBoundingClientRect(), '🔇');
+                } else if (musicStarted && !isMusicPlaying) {
+                    bgMusic.play();
+                    isMusicPlaying = true;
+                    musicBtn.innerHTML = '<i class="fas fa-stop"></i>';
+                    musicBtn.style.background = 'rgba(255, 215, 0, 0.3)';
+                    createParticleEffect(musicBtn.getBoundingClientRect(), '🎵');
+                }
+            });
+            
+            // وظيفة تشغيل الموسيقى بعد الضغط على زر البداية
+            function startMusic() {
+                if (!musicStarted) {
+                    bgMusic.play().then(() => {
+                        isMusicPlaying = true;
+                        musicStarted = true;
+                        musicBtn.innerHTML = '<i class="fas fa-stop"></i>';
+                        musicBtn.style.background = 'rgba(255, 215, 0, 0.3)';
+                        createParticleEffect(musicBtn.getBoundingClientRect(), '🎵');
+                    }).catch((e) => {
+                        console.log('Music autoplay blocked - user interaction needed');
+                    });
+                }
+            }
+            
+            // Keyboard shortcut Z
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'z' || e.key === 'Z') {
+                    musicBtn.click();
+                }
+            });
+            
+            // ===== Mouse Follower =====
+            const mainFollower = document.createElement('div');
+            mainFollower.className = 'mouse-follower';
+            document.body.appendChild(mainFollower);
+            
+            document.addEventListener('mousemove', (e) => {
+                gsap.to('.mouse-follower', {
+                    x: e.clientX - 4,
+                    y: e.clientY - 4,
+                    duration: 0.1,
+                    ease: "power2.out"
+                });
+                
+                if (Math.random() > 0.95) {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle-trail';
+                    sparkle.style.left = e.clientX + 'px';
+                    sparkle.style.top = e.clientY + 'px';
+                    document.body.appendChild(sparkle);
+                    
+                    gsap.to(sparkle, {
+                        x: (Math.random() - 0.5) * 40,
+                        y: (Math.random() - 0.5) * 40 - 20,
+                        opacity: 0,
+                        scale: 0,
+                        duration: 0.8,
+                        onComplete: () => sparkle.remove()
+                    });
+                }
+            });
+            
+            // ===== Create Particles =====
+            function createParticle(x, y, emoji = null) {
+                const particle = document.createElement('div');
+                particle.className = 'floating-particle';
+                if (emoji) {
+                    particle.innerHTML = emoji;
+                    particle.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                } else {
+                    particle.style.width = (Math.random() * 6 + 3) + 'px';
+                    particle.style.height = (Math.random() * 6 + 3) + 'px';
+                    particle.style.background = `radial-gradient(circle, #ffd700, #ff6e40)`;
+                    particle.style.borderRadius = '50%';
+                }
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.position = 'fixed';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '999';
+                document.body.appendChild(particle);
+                
+                gsap.to(particle, {
+                    y: -150,
+                    x: (Math.random() - 0.5) * 100,
+                    opacity: 0,
+                    scale: 0,
+                    duration: 1.2,
+                    onComplete: () => particle.remove()
+                });
+            }
+            
+            function createParticleEffect(rect, emoji) {
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => {
+                        createParticle(rect.left + rect.width/2 + (Math.random() - 0.5) * 80, 
+                                     rect.top + rect.height/2 + (Math.random() - 0.5) * 80, 
+                                     emoji);
+                    }, i * 30);
+                }
+            }
+            
+            // ===== Page Navigation =====
+            let currentPage = 1;
+            const pages = [document.getElementById('page1'), document.getElementById('page2'), document.getElementById('page3')];
+            const navDots = document.querySelectorAll('.nav-dot');
+            
+            function showPage(pageNumber) {
+                pages.forEach((page, index) => {
+                    if (index + 1 === pageNumber) {
+                        page.classList.add('active');
+                    } else {
+                        page.classList.remove('active');
+                    }
+                });
+                
+                navDots.forEach((dot, index) => {
+                    if (index + 1 === pageNumber) {
+                        dot.classList.add('active');
+                    } else {
+                        dot.classList.remove('active');
+                    }
+                });
+                
+                currentPage = pageNumber;
+            }
+            
+            navDots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    showPage(parseInt(dot.dataset.page));
+                });
+            });
+            
+            // ===== Page 1 to Page 2 =====
+            const openBtn = document.getElementById('openBtn');
+            openBtn.addEventListener('click', () => {
+                const rect = openBtn.getBoundingClientRect();
+                createParticleEffect(rect, '✨');
+                
+                // تشغيل الموسيقى عند الضغط على زر البداية
+                startMusic();
+                
+                gsap.to('#page1', {
+                    opacity: 0,
+                    duration: 0.5,
+                    onComplete: () => {
+                        showPage(2);
+                        gsap.fromTo('#page2 .creative-card', 
+                            { opacity: 0, scale: 0.8, y: 50 },
+                            { opacity: 1, scale: 1, y: 0, duration: 0.8, ease: "backOut(0.5)" }
+                        );
+                    }
+                });
+            });
+            
+            // ===== Page 2 to Page 3 =====
+            const nextToBlessings = document.getElementById('nextToBlessings');
+            nextToBlessings.addEventListener('click', () => {
+                const rect = nextToBlessings.getBoundingClientRect();
+                createParticleEffect(rect, '💫');
+                
+                gsap.to('#page2', {
+                    opacity: 0,
+                    duration: 0.5,
+                    onComplete: () => {
+                        showPage(3);
+                        gsap.fromTo('#page3 .blessings-grid', 
+                            { opacity: 0, y: 50 },
+                            { opacity: 1, y: 0, duration: 0.6, stagger: 0.15, ease: "backOut(0.5)" }
+                        );
+                    }
+                });
+            });
+            
+            // ===== Blessings Cards =====
+            const blessingItems = document.querySelectorAll('.blessing-item');
+            let openedBlessings = 0;
+            const totalBlessings = blessingItems.length;
+            
+            blessingItems.forEach((item, index) => {
+                const content = item.querySelector('.blessing-content');
+                let isOpen = false;
+                
+                item.addEventListener('click', () => {
+                    const rect = item.getBoundingClientRect();
+                    const emojis = ['✨', '💫', '🌟', '🤲', '❤️', '🌸'];
+                    createParticleEffect(rect, emojis[index % emojis.length]);
+                    
+                    gsap.to(item, { scale: 1.02, duration: 0.1, yoyo: true, repeat: 2 });
+                    
+                    if (!isOpen) {
+                        content.classList.add('show');
+                        isOpen = true;
+                        openedBlessings++;
+                        
+                        // Show chocolate section after all blessings opened
+                        if (openedBlessings === totalBlessings) {
+                            const chocolateSection = document.getElementById('chocolateSection');
+                            chocolateSection.classList.add('show');
+                            gsap.fromTo(chocolateSection, 
+                                { opacity: 0, y: 30 },
+                                { opacity: 1, y: 0, duration: 0.6, ease: "backOut(0.5)" }
+                            );
+                        }
+                    } else {
+                        content.classList.remove('show');
+                        isOpen = false;
+                        openedBlessings--;
+                    }
+                });
+            });
+            
+            // ===== Chocolate Explosion! =====
+            const chocolateBtn = document.getElementById('chocolateBtn');
+            const finaleText = document.getElementById('finaleText');
+            
+            chocolateBtn.addEventListener('click', () => {
+                const rect = chocolateBtn.getBoundingClientRect();
+                
+                // Create chocolate explosion
+                for (let i = 0; i < 80; i++) {
+                    setTimeout(() => {
+                        const chocolate = document.createElement('div');
+                        chocolate.className = 'chocolate-piece';
+                        const chocolates = ['🍫', '🍬', '🍭', '🍪', '🍩', '🧁', '🍰'];
+                        chocolate.innerHTML = chocolates[Math.floor(Math.random() * chocolates.length)];
+                        chocolate.style.position = 'fixed';
+                        chocolate.style.pointerEvents = 'none';
+                        chocolate.style.fontSize = '2rem';
+                        chocolate.style.left = rect.left + rect.width/2 + 'px';
+                        chocolate.style.top = rect.top + rect.height/2 + 'px';
+                        chocolate.style.zIndex = '9999';
+                        chocolate.style.setProperty('--tx', (Math.random() - 0.5) * 400 + 'px');
+                        chocolate.style.setProperty('--ty', (Math.random() - 1.5) * 300 - 100 + 'px');
+                        chocolate.style.animation = 'chocolateFly 1.5s ease-out forwards';
+                        document.body.appendChild(chocolate);
+                        setTimeout(() => chocolate.remove(), 1500);
+                    }, i * 40);
+                }
+                
+                // Add animation style for chocolate
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes chocolateFly {
+                        0% {
+                            opacity: 1;
+                            transform: translate(0, 0) scale(1) rotate(0deg);
+                        }
+                        100% {
+                            opacity: 0;
+                            transform: translate(var(--tx), var(--ty)) scale(0.5) rotate(360deg);
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                // Show funny message
+                const message = document.createElement('div');
+                message.style.position = 'fixed';
+                message.style.top = '50%';
+                message.style.left = '50%';
+                message.style.transform = 'translate(-50%, -50%)';
+                message.style.background = 'linear-gradient(135deg, #8B4513, #D2691E)';
+                message.style.padding = '1.5rem 2rem';
+                message.style.borderRadius = '60px';
+                message.style.fontFamily = 'Reem Kufi, sans-serif';
+                message.style.fontSize = '1.3rem';
+                message.style.color = '#ffd700';
+                message.style.zIndex = '10000';
+                message.style.boxShadow = '0 0 50px rgba(0,0,0,0.5)';
+                message.style.whiteSpace = 'nowrap';
+                message.style.animation = 'messagePop 0.5s ease-out forwards';
+                
+                const funnyMessages = [
+                    '🍫 شكلاته لاحلى شكلاته 🍫',
+                    '🤣 خذي شوكولاته يلا اهووو عواادتك ! 🎉',
+                    '🍬 سكر زيادة على الحلاوة الأصلية! 🍭',
+                    '🎊  شوكولاتة بمناسبة المركز الأول! 🎊',
+                    '🍫 الشوكولاتة الشوكولاتة الشوكولاتة 💝'
+                ];
+                message.innerHTML = funnyMessages[Math.floor(Math.random() * funnyMessages.length)];
+                document.body.appendChild(message);
+                setTimeout(() => message.remove(), 3000);
+                
+                // Create heart particles
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(() => {
+                        createParticle(rect.left + rect.width/2 + (Math.random() - 0.5) * 200, 
+                                     rect.top + rect.height/2 + (Math.random() - 0.5) * 200, 
+                                     ['💖', '💙', '💚', '💛', '🧡'][Math.floor(Math.random() * 5)]);
+                    }, i * 50);
+                }
+                
+                // Show finale
+                finaleText.classList.add('show');
+                gsap.fromTo(finaleText, 
+                    { opacity: 0, scale: 0.8 },
+                    { opacity: 1, scale: 1, duration: 0.6, ease: "backOut(0.5)" }
+                );
+                
+                // Animate button
+                gsap.to(chocolateBtn, {
+                    scale: 0.9,
+                    duration: 0.1,
+                    yoyo: true,
+                    repeat: 3
+                });
+            });
+            
+            // ===== Background floating particles =====
+            setInterval(() => {
+                if (Math.random() > 0.85) {
+                    const x = Math.random() * window.innerWidth;
+                    createParticle(x, window.innerHeight + 10, ['✨', '⭐', '🌟', '💫'][Math.floor(Math.random() * 4)]);
+                }
+            }, 800);
+            
+            // Initial animation for page 1
+            gsap.fromTo('.opening-text', 
+                { opacity: 0, y: -30 },
+                { opacity: 1, y: 0, duration: 0.8, delay: 0.5 }
+            );
+            gsap.fromTo('.glow-btn', 
+                { opacity: 0, scale: 0.8 },
+                { opacity: 1, scale: 1, duration: 0.6, delay: 0.8, ease: "backOut(0.5)" }
+            );
+            
+            // Add message pop animation
+            const msgStyle = document.createElement('style');
+            msgStyle.textContent = `
+                @keyframes messagePop {
+                    0% {
+                        opacity: 0;
+                        transform: translate(-50%, -50%) scale(0.5);
+                    }
+                    80% {
+                        transform: translate(-50%, -50%) scale(1.1);
+                    }
+                    100% {
+                        opacity: 1;
+                        transform: translate(-50%, -50%) scale(1);
+                    }
+                }
+            `;
+            document.head.appendChild(msgStyle);
+        });
+    </script>
+</body>
+</html>
